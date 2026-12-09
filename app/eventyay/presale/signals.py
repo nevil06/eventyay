@@ -298,7 +298,11 @@ def w_order_info(sender: Event, request, order: Order, **kwargs):
     ):
         return
 
-    positions = [p for p in order.positions.filter(product__admission=True, addon_to__isnull=True)]
+    positions = list(
+        order.positions.filter(product__admission=True, addon_to__isnull=True).select_related(
+            'product', 'variation', 'subevent'
+        )
+    )
     positions = [
         p
         for p in positions

@@ -2,6 +2,7 @@
 {% load eventurl %}
 {% load rich_text %}
 {% load bootstrap3 %}
+{% load presale_locale %}
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">
@@ -13,9 +14,9 @@
             <li class="list-group-item">
                 {% for p in positions %}
                     <p>
-                        {{ p.product.name }}
+                        {{ p.product.name|event_localize }}
                         {% if p.variation %}
-                            – {{ p.variation.value }}
+                            – {{ p.variation.value|event_localize }}
                         {% endif %}
                         {% if p.subevent %}
                             – {{ p.subevent }}
